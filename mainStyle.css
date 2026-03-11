@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: black;
+    color: white;
+    font-family: "Roboto Mono", monospace;
+}
+#brand-name{
+    font-size: 1.4rem;
+}
+header{
+    background-color: black;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1;
+    gap: 10%;
+    padding: 2rem;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+header > div:first-child{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+header > div  a{
+    text-decoration: none;
+    color: white;
+}
+header > div > ul li:hover{
+    cursor: pointer;
+    border-bottom: 1px solid white;
+}
+header > div > ul{
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.icon{
+    color: #F97316;
+    font-size: 4rem;
+}
+#permission-box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+.icon-wrapper{
+    height: 125px;
+    width: 125px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #190C02;
+}
+.large-head{
+    font-size: 1.9rem;
+}
+
+.button-container{
+    width: 100%;
+}
+
+
+
+#permission-box > div > button{
+    color: white;
+    font-family: "Roboto Mono", monospace;
+    width: 40%;
+    font-size: 0.9rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: none;
+    font-weight: 900;
+}
+#deny-button{
+    background-color: #0D0D0D;
+}
+
+
+
+
+#allow-button , .encrypt-button{
+    background-color: #F97316 ;
+}
+
+#allow-button:hover , .encrypt-button:hover{
+    cursor: pointer;
+    background-color: #EA580C !important;
+}
+
+#deny-button:hover, .decrypt-button:hover{
+    cursor: pointer;
+    background-color: #1A1A1A !important;
+}
+.center-content{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.content{
+    color: #cccccc;
+}
+
+.home{
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+}
+
+.options{
+    display: flex;
+}
+
+.options > div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    gap: 1rem;
+    background-color: #0E1119;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    width: 50%;
+    margin: 1rem;
+}
+
+.options button{
+    color: white;
+    font-family: "Roboto Mono", monospace;
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: none;
+    font-weight: 900;
+}
+
+.small-icon-wrapper{
+    height: 75px;
+    width: 75px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #3D2418;
+}
+
+.decrypt-button{
+    color: #F97316 !important;
+    background-color: #0D0D0D;
+    border: 1px solid #F97316 !important;
+}
+
+.small-icon{
+    color: #F97316;
+    font-size: 1.8rem;
+}
+
+.home{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.home > p{
+    width: 80%;
+    margin: 0 auto;
+}
+
+.hidden-sections{
+    display: none !important;
+}
+
+.process-section{
+    max-width: 800px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+.process-section > div{
+    border: 1px dashed #2A2A2A;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    border-radius: 15px;
+}
+.medium-icon{
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 2.8rem;
+}
+.constraints > p:first-child{
+    font-size: 1.3rem;
+}
+.constraints > p:last-child{
+    margin: 0.4rem 0;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.process-section button{
+    color: white;
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.9rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: none;
+    font-weight: 900;
+    background-color: #F97316 ;
+}
+
+.process-section button:hover{
+    cursor: pointer;
+    background-color: #EA580C !important;
+}
+
+/* preview section */
+#preview-section > div{
+    color: #cccccc;
+    padding-top: 6.4rem;
+    display: flex;
+    height: 100vh;
+}
+#preview-section aside{
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.content-box{
+    width: 40%;
+    word-wrap: break-word;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    overflow: scroll;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 2rem;
+}
+#download{
+    position: fixed;
+    bottom: 5%;
+    right: 5%;
+    text-decoration: none;
+    background-color: #F97316 ;
+    color: white;
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.9rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: none;
+    font-weight: 900;
+}
+
+#upload-button::file-selector-button , #process input::file-selector-button{
+    margin: 1rem;
+    padding: 0.8rem;
+    cursor: pointer;
+    font-family: "Roboto Mono", monospace;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    font-weight: 900;
+    color: #F97316 ;
+    background-color: #0D0D0D;
+    border: 1px solid #F97316 ;
+}
+
+#upload-button::file-selector-button:hover , #process input::file-selector-button:hover{
+    cursor: pointer;
+    background-color: #1A1A1A !important;
+}
+
+#note{
+    width: 80%;
+    text-align: center;
+    margin: 5rem 0 ;
+    color: rgba(255, 255, 255, 0.6);
+}
+

@@ -1,0 +1,90 @@
+<!-- Home page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher-Safe</title>
+    <link rel="stylesheet" href="mainStyle.css">
+    <script src="https://kit.fontawesome.com/e371a44102.js" crossorigin="anonymous"></script>
+    <script type="module" src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div>
+            <a href="index.html"><img src="./assets/images/logo.png"></a>
+            <a href="index.html"><p id="brand-name">CipherSafe</p></a>
+        </div>
+        <div id="nav">
+            <ul>
+                <li><a data-action="home">Home</a></li>
+                <li><a data-action="encrypt">Encrypt</a></li>
+                <li><a data-action="decrypt">Decrypt</a></li>
+                <li><a href="learn.html" data-action="learn">Learn</a></li>
+            </ul>
+        </div>
+    </header>
+    <main class="center-content">
+        <section id="permission-box" class="hidden-sections">
+            <div class="icon-wrapper">
+                <i class="fa-solid fa-file-contract icon"></i>
+            </div>
+            <h2 class="large-head">Permission Required</h2>
+            <p class="content">To encrypt and decrypt your files, CipherSafe needs to read your contents. We value your privacy and want to assure you that your files are never uploaded or stored.</p>
+            <div class="button-container">
+                <button id="deny-button" data-action="deny">Deny</button>
+                <button id="allow-button" data-action="allow">Allow Access</button>
+            </div>
+        </section>
+
+        <section class="home hidden-sections" id="home-section">
+            <h1 class="large-head">Your Digital Vault</h1>
+            <p class="content">
+                Securely encrypt and decrypt your files with confidence. Choose an action to get started.
+            </p>
+            <div class="options" id="home-options">
+                <div>
+                    <div class="small-icon-wrapper">
+                        <i class="fa-solid fa-lock small-icon"></i>
+                    </div>
+                    <h3>Encrypt File</h3>
+                    <p class="content">Transform your file into a secure format that only you can access.</p>
+
+                    <button class="encrypt-button" data-action="encrypt">Encrypt Now</button>
+                    
+                </div>
+                <div>
+                    <div class="small-icon-wrapper">
+                        <i class="fa-solid fa-lock-open small-icon"></i>
+                    </div>
+                    <h3>Decrypt File</h3>
+                    <p class="content">Restore your encrypted file to its original, readable state.</p>
+                    <button class="decrypt-button" data-action="decrypt">Decrypt Now</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="hidden-sections process-section">
+            <h2 class="large-head"></h2>
+            <p class="content"></p>
+            <div>
+                <div>
+                    <i class="fa-solid fa-file-arrow-up medium-icon"></i>
+                </div>
+               <div class="constraints">
+                    <p>Browse to upload</p>
+                    <p id="supported-files"></p>
+               </div>
+               <input id="user-file" type="file">
+            </div>
+            <button id="process-button"></button>
+        </section>
+        <section id="preview-section" class="hidden-sections">
+            <div></div>
+        </section>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>

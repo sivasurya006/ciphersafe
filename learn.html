@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES - CipherSafe</title>
+    <link rel="stylesheet" href="learn.css">
+</head>
+<body>
+        <header>
+            <div>
+                <a href="index.html"><img src="./assets/images/logo.png"></a>
+                <a href="index.html"><p id="brand-name">CipherSafe</p></a>
+            </div>
+            <div id="nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html">Encrypt</a></li>
+                    <li><a href="index.html">Decrypt</a></li>
+                    <li><a href="learn.html" data-action="learn">Learn</a></li>
+                </ul>
+            </div>
+        </header>
+    <main>
+        <article>
+            <h1>Advanced Encryption Standard (AES)</h1>
+            <section>
+                <h2>What is AES?</h2>
+                <ul>
+                    <li>AES is a <strong>symmetric block cipher</strong> standardized by NIST in 2001.</li>
+                    <li>Based on the <strong>Rijndael algorithm</strong> (developed by Vincent Rijmen and Joan Daemen).</li>
+                    <li>Operates on <strong> fixed-size blocks:</strong> 128 bits (16 bytes).</li>
+                    <li>Key sizes: 128, 192, or 256 bits.</li>
+                    <li>Widely used in HTTPS, VPNs, Wi-Fi (WPA2/3), file encryption, and more.</li>
+                    <img src="./assets/images/How_encryption_works.webp" alt="How_encryption_works">
+                </ul>
+            </section>
+            <section>
+                <h2>AES Data Representation</h2>
+                <p>AES represents data as a 4×4 matrix of bytes, called the state.Each byte is an element of the finite field GF(2^8), defined using the irreducible polynomial:<br>m(x) = x<sup>8</sup>+x<sup>4</sup>+x<sup>3</sup>+x+1</p>
+            </section>
+            <section>
+                <h2>AES Rounds</h2>
+                <ul>
+                    <li>AES applies a number of rounds to transform plaintext → ciphertext.</li>
+                    <ul>
+                        <li>AES-128 → 10 rounds</li>
+                        <li>AES-192 → 12 rounds</li>
+                        <li>AES-256 → 14 rounds</li>
+                    </ul>
+                    <img src="https://www.researchgate.net/profile/Salaheddine-Khamlich/publication/230853805/figure/fig1/AS:300415657758753@1448636082932/The-basic-AES-128-cryptographic-architecture.png" alt="aes_working_flow">
+                    <li>Each round has 4 steps (except the last omits MixColumns):</li>
+                </ul>
+                    <h3>Step 1: SubBytes</h3>
+                    <ul>
+                        <li>Non-linear substitution step.</li>
+                        <li>Each byte in the state is replaced with another using an S-box.</li>
+                        <li>S-box is built from multiplicative inverse in GF(2^8) + affine transform.</li>
+                        <li>Provides confusion (hides relationships between key & plaintext).</li>
+                    </ul>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/AES-SubBytes.svg/330px-AES-SubBytes.svg.png" alt="sub_bytes">
+                    <h3>Step 2: ShiftRows</h3>
+                    <ul>
+                        <li>Each row of the state is shifted by different offsets</li>
+                        <ul>
+                            <li>Row 0: no shift</li>
+                            <li>Row 1: shift left by 1</li>
+                            <li>Row 2: shift left by 2</li>
+                            <li>Row 2: shift left by 3</li>
+                        </ul>
+                        <li>Provides diffusion (spreads byte influence across columns).</li>
+                        <img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs11277-020-07514-9/MediaObjects/11277_2020_7514_Fig3_HTML.png" alt="shift_rows">
+                    </ul>
+                    <h3>Step 3: MixColumns</h3>
+                    <ul>
+                        <li>Operates on columns of the state (as polynomials in GF(2^8)).</li>
+                        <li>Each column is multiplied (mod m(x)) by a fixed matrix.</li>
+                        <img src="./assets/images/MixColumn-transformation.png" alt="mix_column">
+                        <li>Stronger diffusion (spreads influence of each byte over column).</li>
+                    </ul>
+                    <h3>Step 4: AddRoundKey</h3>
+                    <ul>
+                        <li>Each byte of state is XORed with a portion of the expanded key.</li>
+                        <li>Provides key dependence.</li>
+                    </ul>
+            </section>
+            <section>
+                <h2>Key Expansion (Key Schedule)</h2>
+                <ul>
+                    <li>Original key (128/192/256 bits) is expanded into multiple round keys.</li>
+                    <li>Uses RotWord, SubWord, and XOR with round constants.</li>
+                    <li>Ensures every round has a unique key contribution.</li>
+                    <img src="https://www.nuranaskarov.com/images/AES-128-key-expansion.jpg" alt="key Expansion">
+                </ul>
+            </section>
+            <section>
+                <h2>Decryption</h2>
+                <ul>
+                    <li>Reverse process of encryption.</li>
+                    <li>Uses inverse operations:</li>
+                    <ul>
+                        <li>InvShiftRows</li>
+                        <li>InvSubBytes</li>
+                        <li>InvMixColumns</li>
+                        <li>AddRoundKey (same)</li>
+                    </ul>
+                    <img src="https://braincoke.fr/assets/static/aes-decryption.17dfe23.1af29eaddcffa56791081d57e900fed5.png">
+                </ul>
+            </section>
+        </article>
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>
+
+
+<!-- Why AES Uses Finite Fields
+
+Bytes are treated as elements of GF(2^8) so that:
+
+Every non-zero element has a multiplicative inverse → enables the S-box.
+
+Polynomial arithmetic ensures operations are efficient (XOR + shifts).
+
+Reduction by irreducible polynomial keeps results inside 8 bits. -->
